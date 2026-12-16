@@ -58,9 +58,9 @@ public:
         return m_size;
     }
 
-    T at(unsigned int index) const
+    T at(size_t index) const
     {
-        if (index >= m_size || index < 0)
+        if (index >= m_size)
         {
             throw std::out_of_range("ERROR: Attempted to access out of bounds of array.");
         }
@@ -70,7 +70,7 @@ public:
 
     bool contains(const T &item) const
     {
-        for (size_t i = 0; i < size(); i++)
+        for (size_t i = 0; i < m_size; i++)
         {
             if(m_data[i] == item)
                 return true;
@@ -88,7 +88,7 @@ int main()
     arr.pop_back();
     arr.push_back("Rusty");
 
-    for (unsigned int i = 0; i < arr.size(); i++)
+    for (size_t i = 0; i < arr.size(); i++)
     {
         std::cout << arr.at(i) << std::endl;
     }
