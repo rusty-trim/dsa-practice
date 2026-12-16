@@ -53,6 +53,40 @@ public:
         m_size--;
     }
 
+    void reserve(size_t new_capacity)
+    {
+        if (new_capacity <= m_capacity) return;
+
+        T *temp_arr = new T[new_capacity];
+
+        for (size_t i = 0; i < m_size; i++)
+        {
+            temp_arr[i] = std::move(m_data[i]);
+        }
+
+        delete[] m_data;
+        m_data = temp_arr;
+        m_capacity = new_capacity;
+    }
+
+    void resize(size_t new_size)
+    {
+        if (new_size >= m_capacity)
+            reserve(new_size);
+
+        for (size_t i = new_size; i < m_size; i++)
+        {
+            m_data[i] = T();
+        }
+
+        for (size_t i = m_size; i < new_size; i++)
+        {
+            m_data[i] = T();
+        }
+
+        m_size = new_size;
+    }
+
     size_t size() const
     {
         return m_size;
@@ -82,16 +116,22 @@ public:
 
 int main()
 {
-    Array<std::string> arr(1);
-    arr.push_back("Hello");
-    arr.push_back("I Am");
-    arr.pop_back();
-    arr.push_back("Rusty");
+    Array<char> arr(1);
+    arr.push_back('H');
+    arr.push_back('e');
+    arr.push_back('l');
+    arr.push_back('l');
+    arr.push_back('o');
+    arr.push_back(' ');
+    arr.push_back('W');
+    arr.push_back('o');
+    arr.push_back('r');
+    arr.push_back('l');
+    arr.push_back('d');
+    arr.resize(5);
 
     for (size_t i = 0; i < arr.size(); i++)
     {
         std::cout << arr.at(i) << std::endl;
     }
-
-    std::cout << arr.contains("Rusty") << std::endl;
 }
