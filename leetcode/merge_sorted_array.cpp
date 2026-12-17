@@ -41,6 +41,7 @@ void test_case(vector<int> &nums1, int m, vector<int> &nums2, int n)
     }
 
     cout << "]\n";
+    cout << "m: " << m << endl;
 
     cout << "nums2: [";
 
@@ -50,6 +51,7 @@ void test_case(vector<int> &nums1, int m, vector<int> &nums2, int n)
     }
 
     cout << "]\n";
+    cout << "n: " << n << endl;
     cout << "=====OUTPUT=====\n";
 
     merge(nums1, m, nums2, n);
