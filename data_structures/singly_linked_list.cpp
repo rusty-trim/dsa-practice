@@ -244,7 +244,8 @@ int main()
     list.push_back(3);
     list.remove(3);
     list.push_back(4);
-    
+    list.insert(1, 100);
+
     list.print();
     
     return 0;
