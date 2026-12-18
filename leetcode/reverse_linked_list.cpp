@@ -51,6 +51,7 @@ void test_case(ListNode *head)
 
     head = reverse_list(head);
 
+    cout << "=====OUTPUT=====\n";
     cout << "head: [";
 
     temp = head;
