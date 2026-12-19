@@ -32,11 +32,23 @@ class MyLinkedList
                 return -1;
             }
 
-            Node *temp = head;
-            
-            for (int i = 0; i < index; i++)
+            Node *temp = nullptr;
+
+            if (index < size / 2)
             {
-                temp = temp->next;
+                temp = head;
+                for (int i = 0; i < index; i++)
+                {
+                    temp = temp->next;
+                }
+            }
+            else
+            {
+                temp = tail;
+                for (int i = size - 1; i > index; i--)
+                {
+                    temp = temp->prev;
+                }
             }
 
             return temp->val;
@@ -91,17 +103,39 @@ class MyLinkedList
             else
             {
                 Node *prev = nullptr,
-                     *curr = head;
+                     *curr = nullptr;
 
-                for (size_t i = 0; i < index; i++)
+                if (index < size / 2)
                 {
-                    prev = curr;
-                    curr = curr->next;
+                    prev = nullptr,
+                    curr = head;
+                    
+                    for (int i = 0; i < index; i++)
+                    {
+                        prev = curr;
+                        curr = curr->next;
+                    }
+
+                    Node *temp = new Node(val, prev, curr);
+                    prev->next = temp;
+                    curr->prev = temp;
+                }
+                else
+                {
+                    prev = nullptr,
+                    curr = tail;
+
+                    for (int i = size - 1; i >= index; i--)
+                    {
+                        prev = curr;
+                        curr = curr->prev;
+                    }
+
+                    Node *temp = new Node(val, curr, prev);
+                    curr->next = temp;
+                    prev->prev = temp;
                 }
 
-                Node *temp = new Node(val, prev, curr);
-                prev->next = temp;
-                curr->prev = temp;
                 size++;
             }
         }
@@ -133,17 +167,38 @@ class MyLinkedList
             else
             {
                 Node *prev = nullptr,
-                     *curr = head;
-                
-                for (int i = 0; i < index; i++)
-                {
-                    prev = curr;
-                    curr = curr->next;
-                }
+                     *curr = nullptr;
 
-                prev->next = curr->next;
-                curr->next->prev = prev;
-                delete curr;
+                if (index < size / 2)
+                {
+                    prev = nullptr,
+                    curr = head;
+
+                    for (int i = 0; i < index; i++)
+                    {
+                        prev = curr;
+                        curr = curr->next;
+                    }
+
+                    prev->next = curr->next;
+                    curr->next->prev = prev;
+                    delete curr;
+                }
+                else
+                {
+                    prev = nullptr,
+                    curr = tail;
+
+                    for (int i = size - 1; i > index; i--)
+                    {
+                        prev = curr;
+                        curr = curr->prev;                    
+                    }
+
+                    prev->prev = curr->prev;
+                    curr->prev->next = prev;
+                    delete curr;
+                }
             }
 
             size--;
